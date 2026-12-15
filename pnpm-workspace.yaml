@@ -1,0 +1,13 @@
+# pnpm workspace: the API and the Angular site live side by side and share one lockfile.
+packages:
+  - api
+  - web
+
+# pnpm only runs install scripts for packages listed here.
+allowBuilds:
+  esbuild: true
+  "@parcel/watcher": false
+  lmdb: false
+  msgpackr-extract: false
+  # Its install script pre-downloads MongoDB; the tests download it on first run instead.
+  mongodb-memory-server: false

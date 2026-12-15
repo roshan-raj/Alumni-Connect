@@ -1,0 +1,25 @@
+{
+	"name": "alumni-connect",
+	"version": "2.0.0",
+	"private": true,
+	"description": "A place for students and alumni of a college to keep in touch. MongoDB, Express, Angular, Node.",
+	"license": "MIT",
+	"packageManager": "pnpm@10.28.0",
+	"engines": {
+		"node": ">=22.12"
+	},
+	"scripts": {
+		"dev": "pnpm --parallel --filter @alumni-connect/api --filter @alumni-connect/web dev",
+		"build": "pnpm -r build",
+		"start": "pnpm --filter @alumni-connect/api start",
+		"test": "pnpm -r test",
+		"typecheck": "pnpm -r typecheck",
+		"lint": "biome check .",
+		"format": "biome check --write .",
+		"db:up": "docker compose up -d mongo",
+		"db:down": "docker compose down"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11"
+	}
+}

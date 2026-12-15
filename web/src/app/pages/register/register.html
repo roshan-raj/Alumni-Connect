@@ -1,0 +1,117 @@
+<div class="card form-card form-card-wide mx-auto shadow">
+  <div class="card-body p-4">
+    <h1 class="h3 brand text-center mb-1">Join Alumni Connect</h1>
+    <p class="text-center text-body-secondary mb-4">For students and alumni. You're a few steps away.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="username">Full name</label>
+          <input
+            id="username"
+            class="form-control"
+            formControlName="username"
+            autocomplete="name"
+            [class.is-invalid]="invalid('username')"
+          >
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            autocomplete="email"
+            [class.is-invalid]="invalid('email')"
+          >
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            autocomplete="new-password"
+            [class.is-invalid]="invalid('password')"
+          >
+          <div class="form-text">At least 8 characters.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="confirmPassword">Confirm password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            class="form-control"
+            formControlName="confirmPassword"
+            autocomplete="new-password"
+            [class.is-invalid]="invalid('confirmPassword') || (form.hasError('mismatch') && form.controls.confirmPassword.touched)"
+          >
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="usn">USN</label>
+          <input id="usn" class="form-control" formControlName="usn" [class.is-invalid]="invalid('usn')">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="phone">Phone</label>
+          <input
+            id="phone"
+            type="tel"
+            class="form-control"
+            formControlName="phone"
+            autocomplete="tel"
+            [class.is-invalid]="invalid('phone')"
+          >
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="dob">Date of birth</label>
+          <input
+            id="dob"
+            type="date"
+            class="form-control"
+            formControlName="dob"
+            autocomplete="bday"
+            [class.is-invalid]="invalid('dob')"
+          >
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="branch">Branch</label>
+          <input
+            id="branch"
+            class="form-control"
+            formControlName="branch"
+            placeholder="e.g. Computer Science"
+            [class.is-invalid]="invalid('branch')"
+          >
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="location">Where you live now</label>
+          <input id="location" class="form-control" formControlName="location" [class.is-invalid]="invalid('location')">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="classOf">Class of</label>
+          <input
+            id="classOf"
+            type="number"
+            class="form-control"
+            formControlName="classOf"
+            min="1950"
+            [max]="maxYear"
+            [class.is-invalid]="invalid('classOf')"
+          >
+        </div>
+      </div>
+
+      @if (error()) {
+      <div class="alert alert-danger py-2 mt-3" role="alert">{{ error() }}</div>
+      }
+
+      <button class="btn btn-danger w-100 mt-4" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Creating your account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="text-center mt-3 mb-0">Already a member? <a routerLink="/login">Log in</a></p>
+  </div>
+</div>

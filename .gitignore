@@ -1,2 +1,9 @@
-/frontend/node_modules
-/expressapp/node_modules
+node_modules/
+dist/
+.angular/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store

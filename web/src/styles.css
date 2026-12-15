@@ -1,0 +1,65 @@
+/* Global styles. Bootstrap 5 and the fonts are loaded from angular.json. */
+
+:root {
+  --ac-brand: #c63939;
+  --bs-danger: #c63939;
+  --bs-danger-rgb: 198, 57, 57;
+  --bs-link-color: #c63939;
+  --bs-link-hover-color: #9f2d2d;
+  --bs-body-font-family: "Montserrat", system-ui, sans-serif;
+}
+
+body {
+  /* The original wallpaper, darkened so text on top stays readable. */
+  background:
+    linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)),
+    url("/images/wallpaper.jpg") center / cover fixed;
+}
+
+/* Handwritten headings, as in the first version of the site. */
+.brand {
+  font-family: "Rock Salt", cursive;
+  color: var(--ac-brand);
+}
+.navbar .brand {
+  font-size: 1.1rem;
+}
+
+/* See-through dark box for text placed straight on the wallpaper. */
+.panel {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.form-card {
+  max-width: 26rem;
+}
+.form-card-wide {
+  max-width: 48rem;
+}
+
+/* Keep line breaks people typed in posts and messages. */
+.post-content {
+  white-space: pre-line;
+}
+
+.avatar {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ac-brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.btn-danger {
+  --bs-btn-bg: #c63939;
+  --bs-btn-border-color: #c63939;
+  --bs-btn-hover-bg: #a83030;
+  --bs-btn-hover-border-color: #a83030;
+}

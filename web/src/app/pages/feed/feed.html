@@ -1,0 +1,66 @@
+<div class="row g-4">
+  <div class="col-lg-8">
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Share something</h1>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <input class="form-control mb-2" formControlName="title" placeholder="Title" maxlength="140">
+          <textarea
+            class="form-control mb-2"
+            formControlName="content"
+            rows="4"
+            placeholder="Share your experience"
+            maxlength="5000"
+          ></textarea>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="form-check mb-0">
+              <input class="form-check-input" type="checkbox" id="anonymous" formControlName="anonymous">
+              <label class="form-check-label" for="anonymous">
+                Post anonymously instead of as {{ auth.user()?.username }}
+              </label>
+            </div>
+            <button class="btn btn-danger ms-auto" type="submit" [disabled]="busy()">Post</button>
+          </div>
+          @if (formMessage(); as m) {
+          <div class="small mt-2" [class.text-success]="m.ok" [class.text-danger]="!m.ok">{{ m.text }}</div>
+          }
+        </form>
+      </div>
+    </section>
+
+    @if (loading()) {
+    <p class="text-white">Loading posts…</p>
+    } @else if (loadError()) {
+    <div class="alert alert-warning">
+      {{ loadError() }}
+      <button type="button" class="btn btn-link p-0 ms-1 align-baseline" (click)="refresh()">Try again</button>
+    </div>
+    } @else { @for (post of posts(); track post.id) {
+    <article class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h5 card-title mb-1">{{ post.title }}</h2>
+        <p class="small text-body-secondary mb-2">{{ post.authorName }} · {{ post.createdAt | date: 'medium' }}</p>
+        <p class="card-text post-content mb-0">{{ post.content }}</p>
+      </div>
+    </article>
+    } @empty {
+    <p class="text-white">No posts yet. Be the first to share something.</p>
+    } }
+  </div>
+
+  <aside class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 text-uppercase text-body-secondary">Newest posts</h2>
+        @for (post of latest(); track post.id) {
+        <div class="border-top pt-2 mt-2">
+          <div class="fw-semibold">{{ post.title }}</div>
+          <div class="small text-body-secondary">{{ post.authorName }}</div>
+        </div>
+        } @empty {
+        <p class="small mb-0">Nothing yet.</p>
+        }
+      </div>
+    </div>
+  </aside>
+</div>

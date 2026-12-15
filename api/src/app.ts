@@ -68,7 +68,7 @@ export function createApp(config: Config, options: AppOptions = {}): express.Exp
 			// Mongoose's connection rather than opening a second one.
 			store: MongoStore.create({
 				// biome-ignore lint/suspicious/noExplicitAny: mongoose bundles its own copy of the mongodb driver types
-				clientPromise: mongoose.connection.asPromise().then((conn) => conn.getClient()) as any,
+				clientPromise: mongoClient() as any,
 				ttl: ONE_WEEK_MS / 1000,
 			}),
 			cookie: {
@@ -115,6 +115,19 @@ export function createApp(config: Config, options: AppOptions = {}): express.Exp
 
 	app.use(errorHandler(isProd));
 	return app;
+}
+
+/**
+ * Resolves with Mongoose's MongoDB client once the connection is open. The app
+ * can be built before `connectDb()` runs (the tests do this), and Mongoose only
+ * creates the client when it connects, so wait for that instead of reading it now.
+ */
+function mongoClient(): Promise<ReturnType<typeof mongoose.connection.getClient>> {
+	const conn = mongoose.connection;
+	if (conn.readyState === mongoose.ConnectionStates.connected) return Promise.resolve(conn.getClient());
+	return new Promise((resolve) => {
+		conn.once('connected', () => resolve(conn.getClient()));
+	});
 }
 
 function makeLimiter(enabled: boolean, limit: number): RequestHandler {

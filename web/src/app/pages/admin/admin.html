@@ -1,0 +1,60 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <ul class="nav nav-tabs card-header-tabs">
+      <li class="nav-item">
+        <button type="button" class="nav-link" [class.active]="tab() === 'members'" (click)="tab.set('members')">
+          Members ({{ users().length }})
+        </button>
+      </li>
+      <li class="nav-item">
+        <button type="button" class="nav-link" [class.active]="tab() === 'messages'" (click)="tab.set('messages')">
+          Messages ({{ messages().length }})
+        </button>
+      </li>
+    </ul>
+  </div>
+  <div class="card-body">
+    @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+    } @if (tab() === 'members') {
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>USN</th>
+            <th>Branch</th>
+            <th>Class of</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.username }} @if (user.role === 'admin') { <span class="badge text-bg-danger">admin</span> }</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.usn }}</td>
+            <td>{{ user.branch }}</td>
+            <td>{{ user.classOf }}</td>
+            <td>{{ user.createdAt | date: 'mediumDate' }}</td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6">No members yet.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    } @else { @for (msg of messages(); track msg.id) {
+    <div class="border-bottom py-2">
+      <div class="fw-semibold">{{ msg.name }} · <span class="fw-normal">{{ msg.email }}</span></div>
+      <div class="small text-body-secondary mb-1">{{ msg.createdAt | date: 'medium' }}</div>
+      <div class="post-content">{{ msg.message }}</div>
+    </div>
+    } @empty {
+    <p class="mb-0">No messages yet.</p>
+    } }
+  </div>
+</div>

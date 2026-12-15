@@ -1,0 +1,17 @@
+# Local MongoDB for development: `pnpm db:up` starts it, `pnpm db:down` stops it.
+# Data is kept in a named volume, so it survives restarts.
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", 'db.adminCommand("ping")']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:
